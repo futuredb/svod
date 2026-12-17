@@ -1,0 +1,19 @@
+{
+  "name": "sloy-callhelper",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.6.1",
+    "dexie": "4.4.4",
+    "lucide-react": "0.468.0",
+    "motion": "12.43.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

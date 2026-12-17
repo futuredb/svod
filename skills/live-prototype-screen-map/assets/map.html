@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта экранов</title>
+  <link rel="stylesheet" href="map-theme.css">
+  <script src="map-data.js" defer></script>
+  <script src="map-links.js" defer></script>
+  <script src="map.js" defer></script>
+</head>
+<body>
+  <main class="map-shell">
+    <div class="map-viewport" id="viewport" tabindex="0" aria-label="Карта экранов">
+      <div class="map-size" id="size">
+        <div class="map-canvas" id="canvas">
+          <svg class="map-links" id="links" aria-label="Связи экранов"></svg>
+        </div>
+      </div>
+    </div>
+    <header class="map-header" aria-label="Управление картой">
+      <div class="map-toolbar">
+        <strong>Карта экранов</strong>
+        <span id="mapStats"></span>
+        <select id="groupNav" aria-label="Перейти к группе экранов">
+          <option value="">Вся карта</option>
+        </select>
+      </div>
+      <div class="map-tools">
+        <div class="map-controls">
+          <button id="minus" type="button" aria-label="Уменьшить">−</button>
+          <button id="scale" type="button" aria-label="Масштаб 100 процентов">60%</button>
+          <button id="plus" type="button" aria-label="Увеличить">+</button>
+          <button id="fit" type="button" aria-label="Показать всю карту">⊞</button>
+        </div>
+        <a class="prototype-link" href="index.html" target="_blank" rel="noopener">Живой прототип ↗</a>
+      </div>
+    </header>
+  </main>
+</body>
+</html>

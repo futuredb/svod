@@ -1,0 +1,45 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Карта экранов · Свод</title><link rel="icon" type="image/png" sizes="212x212" href="/svod_favicon.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/theme.css"><script src="/scope.js"></script><script src="/icons.js" defer></script><script defer src="/review-link.js"></script><link rel="stylesheet" href="/review-button.css"></head>
+<body><main class="canvas-main"><iframe title="Карта экранов" id="canvasFrame"></iframe></main>
+<div class="canvas-actions"><button hidden class="btn small" id="notes">Комментарии</button><a class="btn" id="record" data-review><i data-review-icon aria-hidden="true"></i>Записать ревью</a></div>
+<dialog id="comments"><div class="formcard"><h2 id="contextTitle"></h2><section id="items"></section><form method="dialog"><button class="btn">Закрыть</button></form></div></dialog>
+<script>
+const byId=id=>document.getElementById(id);
+const frame=byId('canvasFrame'), params=new URLSearchParams(location.search);
+let selected=Number(params.get('screen'))||0, state;
+frame.src=projectBase+'/preview/map'+(selected?'?screen='+selected:'');
+const channel=new BroadcastChannel('sloy-review-map'+projectBase);
+function select(id){
+ selected=id;
+ const notes=state?.notes.filter(n=>n.published&&n.target===id)||[];
+ byId('record').href=projectBase+'/review.html?view=map'+(id?'&screen='+id:'');
+ byId('notes').hidden=!notes.length;
+ byId('notes').textContent='Комментарии · '+notes.length;
+ byId('contextTitle').textContent=state?.screens.find(s=>s.id===id)?.title||'Комментарии к проекту';
+ byId('items').replaceChildren();
+ for(const n of notes){
+  const title=document.createElement('h3'),body=document.createElement('p'),edit=document.createElement('a');
+  title.textContent=n.title;body.textContent=n.body;edit.textContent='Редактировать';edit.href=projectBase+'/?note='+n.id;
+  byId('items').append(title,body);
+  for(const r of n.refs){
+   const quote=document.createElement('blockquote'),source=document.createElement('a');
+   quote.textContent=r.quote;source.href=projectBase+'/?source='+r.source;
+   source.textContent=state.sources.find(s=>s.id===r.source)?.name||'Источник';
+   byId('items').append(quote,source);
+  }
+  byId('items').append(edit);
+ }
+}
+select(selected);
+byId('notes').onclick=()=>byId('comments').showModal();
+async function load(){
+ const response=await fetch(projectBase+'/api/state');if(!response.ok)return;
+ state=await response.json();document.title=state.project.name+' · Карта экранов';select(selected);
+}
+load().then(()=>{if(selected&&!byId('notes').hidden)byId('comments').showModal()});
+const updates=new BroadcastChannel('sloy-materials'+projectBase);updates.onmessage=load;
+window.addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||!/^http:\/\/localhost:\d+$/.test(e.origin)||e.data?.type!=='svod-map-selection')return;
+ const screen=state?.screens.find(s=>s.canvasId===e.data.id);
+ if(screen){select(screen.id);channel.postMessage({screen:selected})}
+});
+</script></body></html>

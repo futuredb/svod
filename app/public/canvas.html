@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Карта экранов · Свод</title><link rel="icon" type="image/png" sizes="212x212" href="/svod_favicon.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/theme.css"></head>
+<body><main class="canvas-main"><iframe name="sloy-canvas" title="Карта экранов"></iframe></main>
+<script>
+const canvas=document.querySelector('iframe'),url=new URL(location.href);
+url.searchParams.set('canvas','1');canvas.src=url.href;
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==canvas.contentWindow||e.data?.type!=='show-review')return;
+ if(self!==top)parent.postMessage(e.data,location.origin);
+ else location.assign(e.data.url);
+});
+</script></body></html>
